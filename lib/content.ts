@@ -617,6 +617,9 @@ export const SCHEDULE_VENUES = [
  * green on the Programme cell). Times converted to 12-hour; titles split at
  * their first colon into title + subtitle. Panel line-ups list only names
  * marked confirmed in the sheet.
+ *
+ * Registration opens each day and stays in, on client direction — keep it
+ * as the first entry when the sheet is next re-synced.
  */
 export const SCHEDULE: ScheduleDay[] = [
   {
@@ -625,6 +628,7 @@ export const SCHEDULE: ScheduleDay[] = [
     venue: NIV,
     theme: "Identity & Self Awareness",
     sessions: [
+      { time: "9:30 AM", title: "Registration", room: "Registration Desk" },
       {
         time: "10:30 AM",
         title: "Festival Opening: Capital of Care",
@@ -743,6 +747,7 @@ export const SCHEDULE: ScheduleDay[] = [
     venue: NIV,
     theme: "Expression & Release",
     sessions: [
+      { time: "9:30 AM", title: "Registration", room: "Registration Desk" },
       {
         time: "10:30 AM",
         title: "Opening and Keynote: In Our Own Words",
@@ -851,6 +856,7 @@ export const SCHEDULE: ScheduleDay[] = [
     venue: NIV,
     theme: "Desire, Hope & Inner Resilience",
     sessions: [
+      { time: "9:30 AM", title: "Registration", room: "Registration Desk" },
       {
         time: "10:30 AM",
         title: "Love Maps",
@@ -971,6 +977,7 @@ export const SCHEDULE: ScheduleDay[] = [
     venue: SURTAL,
     theme: "Community & Collective Healing",
     sessions: [
+      { time: "8:30 AM", title: "Registration", room: "Registration Desk" },
       {
         time: "9:00 AM",
         title: "Immersive Sound Bath Experience",
@@ -1032,6 +1039,7 @@ export const SCHEDULE: ScheduleDay[] = [
     venue: SURTAL,
     theme: "Joy, Vitality & Celebration",
     sessions: [
+      { time: "8:30 AM", title: "Registration", room: "Registration Desk" },
       {
         time: "9:00 AM",
         title: "Meri Jagah (My Space)",

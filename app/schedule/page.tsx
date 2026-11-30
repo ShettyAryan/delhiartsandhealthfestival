@@ -60,6 +60,23 @@ function PinIcon({ className }: { className?: string }) {
   );
 }
 
+/** Clock for the Registration line in each day card's header. */
+function ClockIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Small field heading inside a session tile ("Time", "Format", …), so a
  * screen grab reads without the page around it. */
 function FieldLabel({ children }: { children: string }) {
@@ -348,7 +365,12 @@ export default function SchedulePage() {
           {SCHEDULE.map((sd) => {
             const d = DAYS[sd.day];
             const tone = DAY_TONE[d.bg];
-            const n = sd.sessions.length;
+            // Registration opens each day. It is shown in the card header,
+            // beside the venue, rather than as a tile: a tile pushed Day 1
+            // past Instagram's 4:5.
+            const registration = sd.sessions.find((s) => s.title === "Registration");
+            const sessions = sd.sessions.filter((s) => s !== registration);
+            const n = sessions.length;
             const cols = columnsFor(n);
             return (
               <article
@@ -371,13 +393,24 @@ export default function SchedulePage() {
                     <p className="mt-2 font-display text-[clamp(1.0625rem,1.8vw,1.375rem)] font-semibold leading-tight">
                       {sd.theme}
                     </p>
-                    <p className="mt-3 flex items-start gap-1.5 text-[0.9375rem] font-medium leading-snug md:text-[1rem]">
-                      <PinIcon className="mt-0.5 h-4 w-4 shrink-0 md:h-5 md:w-5" />
-                      <span>
-                        <span className="sr-only">Venue: </span>
-                        {sd.venue}
-                      </span>
-                    </p>
+                    <div className="mt-3 flex flex-wrap items-start gap-x-8 gap-y-2 text-[0.9375rem] font-medium leading-snug md:text-[1rem]">
+                      <p className="flex items-start gap-1.5">
+                        <PinIcon className="mt-0.5 h-4 w-4 shrink-0 md:h-5 md:w-5" />
+                        <span>
+                          <span className="sr-only">Venue: </span>
+                          {sd.venue}
+                        </span>
+                      </p>
+                      {registration ? (
+                        <p className="flex items-start gap-1.5">
+                          <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 md:h-5 md:w-5" />
+                          <span>
+                            <span className="font-bold">Registration {registration.time}</span>
+                            {registration.room ? `, ${registration.room}` : null}
+                          </span>
+                        </p>
+                      ) : null}
+                    </div>
                   </div>
                   <Motif
                     variant={d.image.motif ?? "daisy"}
@@ -395,7 +428,7 @@ export default function SchedulePage() {
                     cols === 4 ? "" : "md:auto-rows-fr"
                   } ${GRID[cols]}`}
                 >
-                  {sd.sessions.map((s, i) => (
+                  {sessions.map((s, i) => (
                     <SessionTile
                       key={`${s.time}-${s.title}`}
                       s={s}
