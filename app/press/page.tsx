@@ -96,18 +96,27 @@ export default function PressPage() {
                 rel="noopener noreferrer"
                 className="group flex h-full items-center gap-5 rounded-card border border-navy/10 bg-white p-5 transition-transform hover:-translate-y-0.5 md:gap-6 md:p-6"
               >
-                <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-card md:h-24 md:w-24">
-                  <Image
-                    src={`/images/partners/${a.logo}.png`}
-                    alt=""
-                    fill
-                    sizes="96px"
-                    className="object-contain"
-                  />
+                <span className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-card bg-navy md:h-24 md:w-24">
+                  {a.logo ? (
+                    <Image
+                      src={`/images/partners/${a.logo}.png`}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      className="bg-white object-contain"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="px-2 text-center font-display text-[1rem] font-bold leading-tight text-cream md:text-[1.125rem]"
+                    >
+                      {a.outlet}
+                    </span>
+                  )}
                 </span>
                 <span>
                   <span className="block font-eyebrow text-small font-semibold text-maroon">
-                    {a.outlet} | {a.date}
+                    {a.date ? `${a.outlet} | ${a.date}` : a.outlet}
                   </span>
                   <span className="mt-2 block font-display text-[clamp(1.125rem,1.6vw,1.375rem)] font-semibold leading-snug text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
                     {a.headline}

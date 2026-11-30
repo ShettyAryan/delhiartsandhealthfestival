@@ -587,6 +587,10 @@ export type ScheduleSession = {
   theme?: string;
   people?: string;
   duration?: string;
+  /** The sheet's "Space Allotment" — Gallery 1, Room 5, Terrace, Main Stage… */
+  room?: string;
+  /** For multi-day items held on one day only ("6 December only"). */
+  dates?: string;
 };
 
 export type ScheduleDay = {
@@ -622,11 +626,6 @@ export const SCHEDULE: ScheduleDay[] = [
     theme: "Identity & Self Awareness",
     sessions: [
       {
-        time: "9:30 AM",
-        title: "Registration",
-        duration: "45 mins",
-      },
-      {
         time: "10:30 AM",
         title: "Festival Opening: Capital of Care",
         subtitle: "Opening address by the Festival Directors",
@@ -635,6 +634,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Community & Collective Care",
         people: "Festival Directors Anvesha Vijay & Pragyan Behera",
         duration: "15 mins",
+        room: "Gallery 1",
       },
       {
         time: "10:45 AM",
@@ -645,6 +645,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Community & Collective Care",
         people: "Associate Director Jyotsna Ramachandran",
         duration: "15 mins",
+        room: "Gallery 1",
       },
       {
         time: "11:00 AM",
@@ -655,6 +656,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Arts in Healthcare",
         people: "Tripura Kashyap, CMTAI",
         duration: "45 mins",
+        room: "Gallery 1",
       },
       {
         time: "12:00 PM",
@@ -665,6 +667,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Arts, Culture & Heritage",
         people: "Tiara Tripathi",
         duration: "15 mins",
+        room: "Gallery 1",
       },
       {
         time: "12:30 PM",
@@ -675,6 +678,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Creativity & Self-Expression",
         people: "Sapna Karn",
         duration: "30 mins",
+        room: "Gallery 2",
       },
       {
         time: "1:00 PM",
@@ -684,11 +688,22 @@ export const SCHEDULE: ScheduleDay[] = [
         experience: "Reflect",
         theme: "Public Health & Social Change",
         people:
-          "Anshuma Kshetrapal, Shubham Srivastav, Dr. Shruti Chakravarty & Dr. Vipul Rastogi",
+          "Moderated by Aarushi Panwar, with Anshuma Kshetrapal, Shubham Srivastav, Dr. Shruti Chakravarty & Dr. Vipul Rastogi",
         duration: "45 mins",
+        room: "Gallery 1",
       },
       {
         time: "2:30 PM",
+        title: "Homo & Juliet Book Launch",
+        format: "Talk",
+        experience: "Reflect",
+        theme: "Gender, Sexuality & Queer Wellbeing",
+        people: "Hosted by Siddharth Trigunayat, in conversation with Dr. Shruti Chakravarty",
+        duration: "75 mins",
+        room: "Gallery 1",
+      },
+      {
+        time: "4:00 PM",
         title: "The Museum of Things We Carry",
         subtitle: "What would a museum of our inner lives contain?",
         format: "Experience",
@@ -696,15 +711,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Creativity & Self-Expression",
         people: "Manan Oberoi",
         duration: "75 mins",
-      },
-      {
-        time: "4:00 PM",
-        title: "Homo & Juliet Book Launch",
-        format: "Talk",
-        experience: "Reflect",
-        theme: "Gender, Sexuality & Queer Wellbeing",
-        people: "Dr. Shruti Chakravarty",
-        duration: "75 mins",
+        room: "Gallery 1",
       },
       {
         time: "4:00 PM",
@@ -715,6 +722,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Mental Health & Emotional Wellbeing",
         people: "Ria Arya",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "5:00 PM",
@@ -725,7 +733,7 @@ export const SCHEDULE: ScheduleDay[] = [
         experience: "Energise",
         theme: "Arts, Culture & Heritage",
         people: "Shreejeeta Ghosh & Bhargavi Thakur",
-        duration: "60 mins",
+        room: "Terrace",
       },
     ],
   },
@@ -736,11 +744,6 @@ export const SCHEDULE: ScheduleDay[] = [
     theme: "Expression & Release",
     sessions: [
       {
-        time: "9:30 AM",
-        title: "Registration",
-        duration: "45 mins",
-      },
-      {
         time: "10:30 AM",
         title: "Opening and Keynote: In Our Own Words",
         subtitle: "The CRPD at 20 in arts and health (Live Screening)",
@@ -749,6 +752,18 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Access, Inclusion & Equity",
         people: "Kavya Mukhija",
         duration: "45 mins",
+        room: "Gallery 1",
+      },
+      {
+        time: "11:30 AM",
+        title: "The Art of Participation",
+        subtitle: "Making Space for Different Ways of Being",
+        format: "Experience",
+        experience: "Immerse",
+        theme: "Access, Inclusion & Equity",
+        people: "Soumini Menon, Being Brave",
+        duration: "75 mins",
+        room: "Gallery 1",
       },
       {
         time: "11:30 AM",
@@ -759,18 +774,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Community & Collective Care",
         people: "Anupama Krishnan",
         duration: "75 mins",
-      },
-      // The sheet's time cell reads 11:30 PM (0.979 of a day) — read as 11:30
-      // AM, its exact twelve-hour twin and the slot Gallery 1 has free.
-      {
-        time: "11:30 AM",
-        title: "The Art of Participation",
-        subtitle: "Making Space for Different Ways of Being",
-        format: "Experience",
-        experience: "Immerse",
-        theme: "Access, Inclusion & Equity",
-        people: "Soumini Menon, Being Brave",
-        duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "1:00 PM",
@@ -781,8 +785,9 @@ export const SCHEDULE: ScheduleDay[] = [
         experience: "Reflect",
         theme: "Research, Education & Professional Practice",
         people:
-          "Moderated by Moon / Muskaan (Care Collage), with Nishtha (Co-founder, CMTAI), Itisha Nagar, Christen Kong & Seema Kumar (Smile Foundation)",
+          "Moderated by Moon / Muskaan (Care Collage), with Nishtha Agarwal (Co-founder, CMTAI), Itisha Nagar, Christen Kong & Seema Kumar (Smile Foundation)",
         duration: "45 mins",
+        room: "Gallery 1",
       },
       {
         time: "1:00 PM",
@@ -793,6 +798,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Public Health & Social Change",
         people: "Parmeet Singh",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "2:30 PM",
@@ -803,6 +809,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Creativity & Self-Expression",
         people: "Vasundhara Gupta, Humraahi Psychotherapy",
         duration: "75 mins",
+        room: "Gallery 1",
       },
       {
         time: "2:30 PM",
@@ -813,15 +820,28 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Access, Inclusion & Equity",
         people: "Ananya Sharma, The Coping Central",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
-        time: "4:00 PM",
-        title: "Queerography",
-        format: "Performance",
+        time: "3:30 PM",
+        title: "Move it your way",
+        format: "Workshop",
         experience: "Energise",
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Queerography",
-        duration: "75 mins",
+        duration: "60 mins",
+        room: "Terrace",
+      },
+      {
+        time: "4:45 PM",
+        title: "Drag Performance",
+        subtitle: "Andro Genie",
+        format: "Performance",
+        experience: "Energise",
+        theme: "Arts, Culture & Heritage",
+        people: "Andro Genie (Suhani Tandon)",
+        duration: "6 mins",
+        room: "Terrace",
       },
     ],
   },
@@ -832,11 +852,6 @@ export const SCHEDULE: ScheduleDay[] = [
     theme: "Desire, Hope & Inner Resilience",
     sessions: [
       {
-        time: "9:30 AM",
-        title: "Registration",
-        duration: "45 mins",
-      },
-      {
         time: "10:30 AM",
         title: "Love Maps",
         subtitle: "Depicting unique relational territories",
@@ -845,6 +860,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Mental Health & Emotional Wellbeing",
         people: "Somya Narang",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "10:30 AM",
@@ -856,6 +872,7 @@ export const SCHEDULE: ScheduleDay[] = [
         people:
           "Tarini Anchan & Yashvi Bhatnagar, Indian Association of Dance Movement Therapy",
         duration: "75 mins",
+        room: "Gallery 1",
       },
       {
         time: "12:00 PM",
@@ -864,8 +881,10 @@ export const SCHEDULE: ScheduleDay[] = [
         format: "Panel",
         experience: "Reflect",
         theme: "Creativity & Self-Expression",
-        people: "Moderated by Saumya Pande, with Chitra Kalyani (Sahaayta) & Ridhima Sethi",
+        people:
+          "Moderated by Saumya Pande, with Chitra Kalyani (Sahaayta), Ridhima Sethi & Manu Singh (Triveni Kala Sangam)",
         duration: "45 mins",
+        room: "Gallery 1",
       },
       {
         time: "12:00 PM",
@@ -876,6 +895,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Community & Collective Care",
         people: "Mehr Lungani, Chaos to Cosmos",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "1:30 PM",
@@ -886,6 +906,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Utkarsha Jagga, The Coping Central",
         duration: "75 mins",
+        room: "Gallery 1",
       },
       {
         time: "1:30 PM",
@@ -896,16 +917,18 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Shruti Garg",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "3:00 PM",
         title: "Don’t Interrupt While We Dance",
-        subtitle: "Film Screening",
-        format: "Workshop",
+        subtitle: "Queer Film Screening",
+        format: "Screening",
         experience: "Immerse",
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Anureet Watta",
         duration: "30 mins",
+        room: "Gallery 1",
       },
       {
         time: "3:00 PM",
@@ -916,6 +939,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Shriya Gaur",
         duration: "75 mins",
+        room: "Room 5",
       },
       {
         time: "4:00 PM",
@@ -926,6 +950,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Creativity & Self-Expression",
         people: "Altaf Hussain",
         duration: "75 mins",
+        room: "Terrace",
       },
       {
         time: "5:30 PM",
@@ -936,6 +961,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Gender, Sexuality & Queer Wellbeing",
         people: "Mansi Kumari",
         duration: "15 mins",
+        room: "Terrace",
       },
     ],
   },
@@ -946,17 +972,14 @@ export const SCHEDULE: ScheduleDay[] = [
     theme: "Community & Collective Healing",
     sessions: [
       {
-        time: "8:30 AM",
-        title: "Registration",
-      },
-      {
         time: "9:00 AM",
         title: "Immersive Sound Bath Experience",
         format: "Experience",
         experience: "Immerse",
-        theme: "Nature, Ecology & Sustainability",
+        theme: "Community & Collective Care",
         people: "Swati, Ravyantra",
         duration: "45 mins",
+        room: "Main Stage",
       },
       {
         time: "10:00 AM",
@@ -967,6 +990,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Community & Collective Care",
         people: "Sanat Mehta",
         duration: "45 mins",
+        room: "Main Stage",
       },
       {
         time: "11:00 AM",
@@ -977,6 +1001,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Mental Health & Emotional Wellbeing",
         people: "Varoon P Anand, Kaivalya Plays",
         duration: "75 mins",
+        room: "Main Stage",
       },
       {
         time: "12:30 PM",
@@ -986,15 +1011,18 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Nature, Ecology & Sustainability",
         people: "Dr. Ananya Mahapatra",
         duration: "75 mins",
+        room: "Main Stage",
       },
       {
         time: "2:00 PM",
-        title: "Stand Up Comedy",
+        title: "Thespian Dungeon",
+        subtitle: "Stand Up Comedy",
         format: "Performance",
         experience: "Energise",
-        theme: "Arts, Culture & Heritage",
+        theme: "Play, Joy & Celebration",
         people: "Shruti Garg",
         duration: "45 mins",
+        room: "Main Stage",
       },
     ],
   },
@@ -1005,20 +1033,7 @@ export const SCHEDULE: ScheduleDay[] = [
     theme: "Joy, Vitality & Celebration",
     sessions: [
       {
-        time: "8:30 AM",
-        title: "Registration",
-      },
-      {
         time: "9:00 AM",
-        title: "Opening Kathak Performance",
-        format: "Performance",
-        experience: "Energise",
-        theme: "Arts, Culture & Heritage",
-        people: "Nainika Mukherjee",
-        duration: "15 mins",
-      },
-      {
-        time: "9:30 AM",
         title: "Meri Jagah (My Space)",
         subtitle: "Claiming space using Movement and Expressive Arts",
         format: "Workshop",
@@ -1026,6 +1041,17 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Creativity & Self-Expression",
         people: "Kanchan",
         duration: "75 mins",
+        room: "Main Stage",
+      },
+      {
+        time: "10:30 AM",
+        title: "Opening Kathak Performance",
+        format: "Performance",
+        experience: "Energise",
+        theme: "Arts, Culture & Heritage",
+        people: "Nainika Mukherjee",
+        duration: "15 mins",
+        room: "Main Stage",
       },
       {
         time: "11:00 AM",
@@ -1036,6 +1062,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Nature, Ecology & Sustainability",
         people: "Nikhita Singh & Dheeraj Dubey, Centre for Contemporary Folklore",
         duration: "45 mins",
+        room: "Main Stage",
       },
       {
         time: "12:00 PM",
@@ -1045,6 +1072,7 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Arts, Culture & Heritage",
         people: "Bhangra Team, Sri Guru Gobind Singh College of Commerce",
         duration: "75 mins",
+        room: "Main Stage",
       },
       {
         time: "1:30 PM",
@@ -1055,9 +1083,21 @@ export const SCHEDULE: ScheduleDay[] = [
         theme: "Arts, Culture & Heritage",
         people: "Adhrita Pandey",
         duration: "15 mins",
+        room: "Main Stage",
       },
       {
         time: "2:00 PM",
+        title: "Experientia",
+        subtitle: "Immersive Multisensory Experience",
+        format: "Performance",
+        experience: "Energise",
+        theme: "Community & Collective Care",
+        people: "Vedoci Lekhi",
+        duration: "45 mins",
+        room: "Main Stage",
+      },
+      {
+        time: "2:45 PM",
         title: "Festival Closing and Vote of Thanks",
         duration: "15 mins",
       },
@@ -1082,6 +1122,7 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
         experience: "Discover",
         theme: "Arts, Culture & Heritage",
         people: "Shalu Khandelwal",
+        room: "Gallery 2",
       },
       {
         time: "All day",
@@ -1091,6 +1132,7 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
         experience: "Discover",
         theme: "Arts, Culture & Heritage",
         people: "Sapna Karn",
+        room: "Gallery 2",
       },
       {
         time: "All day",
@@ -1100,6 +1142,16 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
         experience: "Discover",
         theme: "Creativity & Self-Expression",
         people: "Myra and Anya",
+        room: "Gallery 2",
+      },
+      {
+        time: "All day",
+        title: "Sustainable Art",
+        format: "Installation",
+        experience: "Discover",
+        theme: "Nature, Ecology & Sustainability",
+        people: "Students of American Embassy School",
+        room: "Gallery 2",
       },
       {
         title: "Clowning by Clownselors",
@@ -1119,6 +1171,7 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
         format: "Exhibit",
         experience: "Discover",
         theme: "Play, Joy & Celebration",
+        people: "Children of DAHF",
       },
       {
         time: "All day",
@@ -1129,8 +1182,8 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
       },
       {
         time: "All day",
-        title: "Letters to Mother Earth",
-        subtitle: "Planter Installation",
+        title: "Prayer for our Earth",
+        subtitle: "Participatory Planter Installation",
         format: "Installation",
         experience: "Discover",
         theme: "Nature, Ecology & Sustainability",
@@ -1138,6 +1191,24 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
       {
         time: "All day",
         title: "What Do You Knot Say",
+        subtitle: "Participatory Installation",
+        format: "Installation",
+        experience: "Discover",
+        theme: "Mental Health & Emotional Wellbeing",
+        people: "Sapna Karn",
+      },
+      {
+        time: "All day",
+        title: "What makes a meaningful life?",
+        subtitle: "Participatory Installation",
+        format: "Installation",
+        experience: "Discover",
+        theme: "Mental Health & Emotional Wellbeing",
+      },
+      {
+        time: "All day",
+        title: "I would like to see more of this in my community…",
+        subtitle: "Participatory Installation",
         format: "Installation",
         experience: "Discover",
         theme: "Community & Collective Care",
@@ -1152,24 +1223,40 @@ export const SCHEDULE_ALSO: { dates: string; venue: string; items: ScheduleSessi
         time: "All day",
         title: "Clowning Station",
         format: "Experience",
+        experience: "Energise",
+        theme: "Play, Joy & Celebration",
+        people: "Clownselors",
       },
       {
-        // The sheet marks this one "6th only".
+        time: "All day",
+        title: "Live Graffiti Station",
+        subtitle: "Art as a way back to myself",
+        format: "Exhibit",
+        experience: "Discover",
+        theme: "Creativity & Self-Expression",
+        people: "Dhiren Hassani",
+        room: "Back Wall",
+        dates: "5 December only",
+      },
+      {
         time: "All day",
         title: "Henna Station",
-        subtitle: "6 December only",
         format: "Experience",
+        experience: "Refresh",
+        theme: "Arts, Culture & Heritage",
+        people: "Shivani Mamgain",
+        dates: "6 December only",
       },
       {
-        // The sheet marks this one "5th only".
         time: "All day",
         title: "The Happiness Lab",
-        subtitle:
-          "A Living Installation on Ecological Well-Being, Grief, and Joy. 5 December only.",
+        subtitle: "A Living Installation on Ecological Well-Being, Grief, and Joy",
         format: "Installation",
         experience: "Discover",
         theme: "Mental Health & Emotional Wellbeing",
-        people: "Asambhava Shubha, Anutraa",
+        people: "Asambhava Shubha, Anutraaya Foundation",
+        room: "Back Wall",
+        dates: "6 December only",
       },
     ],
   },
@@ -1692,6 +1779,10 @@ export const PARTNERS = {
       type: "Visual Identity Partner",
       partners: [partner("ConstructDev", "constructdev")],
     },
+    {
+      type: "Photography Partner",
+      partners: [partner("Delhi College of Photography", "delhi-college-of-photography")],
+    },
   ] satisfies readonly PartnerGroup[],
   preFestivalHeading: "Pre-Festival Partners",
   preFestival: [
@@ -1918,9 +2009,18 @@ export const PRESS = {
   mediaEmail: "partnership.dahf@gmail.com",
 } as const;
 
-/** Articles about the festival, newest first. `logo` is a slug in
- * public/images/partners/ (outlets that are also media partners). */
-export const PRESS_COVERAGE = [
+export type PressArticle = {
+  outlet: string;
+  /** Slug in public/images/partners/ (outlets that are also media partners).
+   * Without one, the card shows the outlet's name in a tile instead. */
+  logo?: string;
+  headline: string;
+  date?: string;
+  href: string;
+};
+
+/** Articles and listings about the festival. Headlines are each page's own. */
+export const PRESS_COVERAGE: PressArticle[] = [
   {
     outlet: "The Dilli",
     logo: "the-dilli",
@@ -1928,7 +2028,19 @@ export const PRESS_COVERAGE = [
     date: "November 2026",
     href: "https://www.thedilli.in/2026/11/delhi-arts-health-festival.html",
   },
-] as const;
+  {
+    outlet: "Delhi Events",
+    logo: "delhi-events",
+    headline: "Delhi Arts & Health Festival (DAHF)",
+    date: "November 2026",
+    href: "https://www.delhievents.com/2026/11/delhi-arts-health-festival-dahf.html",
+  },
+  {
+    outlet: "NoFOMO",
+    headline: "Delhi Arts and Health Festival",
+    href: "https://nofomo-events.com/events/delhi-arts-health-festival-7c7138",
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Contact

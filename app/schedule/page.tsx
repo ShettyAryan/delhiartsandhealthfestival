@@ -121,6 +121,7 @@ function SessionTile({
         compact ? "" : "md:p-5"
       } ${xp?.rule ?? "border-navy"} ${span ?? ""}`}
     >
+      {/* Time | Duration (or the one day a multi-day item runs). */}
       <div className="flex items-start justify-between gap-3">
         {clock ? (
           <div>
@@ -135,18 +136,29 @@ function SessionTile({
         ) : (
           <span />
         )}
-        {s.duration ? (
+        {s.dates || s.duration ? (
           <div className="shrink-0 text-right">
-            <FieldLabel>Duration</FieldLabel>
+            <FieldLabel>{s.dates ? "Date" : "Duration"}</FieldLabel>
             <p className="font-display text-[0.9375rem] font-semibold leading-none text-maroon">
-              {s.duration}
+              {s.dates ?? s.duration}
             </p>
           </div>
         ) : null}
       </div>
 
       <div className={clock || s.duration ? (compact ? "mt-3" : "mt-4") : ""}>
-        <FieldLabel>Programme</FieldLabel>
+        {/* The space (room) rides on the Programme label's line, so it costs
+            no height: busy cards are already at Instagram's 4:5 limit. */}
+        <div className="flex items-start justify-between gap-2">
+          <FieldLabel>Programme</FieldLabel>
+          {s.room ? (
+            <p className="-mt-0.5 flex shrink-0 items-center gap-1 font-display text-[0.8125rem] font-semibold leading-none text-navy">
+              <PinIcon className="h-3.5 w-3.5 shrink-0 text-maroon" />
+              <span className="sr-only">Space: </span>
+              {s.room}
+            </p>
+          ) : null}
+        </div>
         <h3 className="font-display text-[1.125rem] font-semibold leading-snug text-navy md:text-[1.1875rem]">
           {s.title}
         </h3>
@@ -343,7 +355,9 @@ export default function SchedulePage() {
                 key={d.name}
                 id={`day-${sd.day + 1}`}
                 aria-label={`${d.n}, ${sd.date}: ${d.name}`}
-                className={`flex scroll-mt-24 flex-col rounded-card p-5 sm:p-8 md:aspect-square md:p-10 ${tone.bg} ${tone.text}`}
+                className={`flex scroll-mt-24 flex-col rounded-card p-5 sm:p-8 md:aspect-square ${
+                  cols === 4 ? "md:p-8" : "md:p-10"
+                } ${tone.bg} ${tone.text}`}
               >
                 <header className="flex items-start justify-between gap-6">
                   <div>
@@ -397,68 +411,65 @@ export default function SchedulePage() {
           })}
 
           {/* Exhibits, installations and stations that run across several
-              days — one card of their own rather than repeated on each day.
-              Same poster frame as the day cards, in maroon. */}
-          <article
-            id="also-at-the-festival"
-            aria-label="Also at the Festival"
-            className="flex scroll-mt-24 flex-col rounded-card bg-maroon p-5 text-cream sm:p-8 md:aspect-square md:p-10"
-          >
-            <header className="flex items-start justify-between gap-6">
-              <div>
-                <p className="font-eyebrow text-small font-semibold md:text-[1rem]">
-                  {FESTIVAL.dates}
-                </p>
-                <h2 className="mt-3 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-none">
-                  Also at the Festival
-                </h2>
-                <p className="mt-3 font-display text-[clamp(1.0625rem,1.8vw,1.375rem)] font-semibold leading-tight">
-                  Exhibits, installations and experiences, open all day
-                </p>
-              </div>
-              <Motif
-                variant="kalash"
-                className="h-16 w-16 shrink-0 rounded-chip ring-4 ring-cream md:h-24 md:w-24"
-              />
-            </header>
-
-            <div className="mt-6 flex flex-1 flex-col gap-6 md:mt-8">
-              {SCHEDULE_ALSO.map((g) => {
-                const n = g.items.length;
-                const cols = n >= 4 ? 4 : n >= 3 ? 3 : 2;
-                return (
-                  <section key={g.dates} aria-label={g.dates}>
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[1.0625rem] font-semibold leading-snug md:text-[1.125rem]">
-                      <span>{g.dates}</span>
-                      <span className="flex items-center gap-1.5 text-[0.9375rem] font-medium">
-                        <PinIcon className="h-4 w-4 shrink-0" />
+              days — one maroon poster per date range rather than repeated
+              on each day, so each still fits a single Instagram post. */}
+          {SCHEDULE_ALSO.map((g, gi) => {
+            const n = g.items.length;
+            const cols = n >= 4 ? 4 : n >= 3 ? 3 : 2;
+            const allWeek = g.dates === "2 to 6 December";
+            return (
+              <article
+                key={g.dates}
+                id={gi === 0 ? "also-at-the-festival" : undefined}
+                aria-label={`Also at the Festival, ${g.dates}`}
+                className="flex scroll-mt-24 flex-col rounded-card bg-maroon p-5 text-cream sm:p-8 md:aspect-square md:p-10"
+              >
+                <header className="flex items-start justify-between gap-6">
+                  <div>
+                    <p className="font-eyebrow text-small font-semibold md:text-[1rem]">
+                      {g.dates}
+                    </p>
+                    <h2 className="mt-3 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold leading-none">
+                      Also at the Festival
+                    </h2>
+                    <p className="mt-3 font-display text-[clamp(1.0625rem,1.8vw,1.375rem)] font-semibold leading-tight">
+                      Exhibits, installations and experiences, open all day
+                    </p>
+                    <p className="mt-3 flex items-start gap-1.5 text-[0.9375rem] font-medium leading-snug md:text-[1rem]">
+                      <PinIcon className="mt-0.5 h-4 w-4 shrink-0 md:h-5 md:w-5" />
+                      <span>
                         <span className="sr-only">Venue: </span>
                         {g.venue}
                       </span>
                     </p>
-                    <ul className={`mt-3 grid gap-3 md:auto-rows-fr md:gap-4 ${GRID[cols]}`}>
-                      {g.items.map((s, i) => (
-                        <SessionTile
-                          key={s.title}
-                          s={s}
-                          span={n === 1 ? "md:col-span-2 lg:col-span-4" : spanFor(i, n, cols)}
-                        />
-                      ))}
-                    </ul>
-                  </section>
-                );
-              })}
-            </div>
+                  </div>
+                  <Motif
+                    variant={(["kalash", "daisy", "star"] as const)[gi % 3]}
+                    className="h-16 w-16 shrink-0 rounded-chip ring-4 ring-cream md:h-24 md:w-24"
+                  />
+                </header>
 
-            <div className="mt-6 border-t border-cream/30 pt-6 md:mt-8 md:pt-8">
-              <p className="max-w-[60ch] font-display text-[clamp(1.0625rem,1.8vw,1.375rem)] font-semibold leading-snug">
-                Open all 5 days: A curated marketplace of food, folklore,
-                handmade crafts, and mindful gifts.
-              </p>
-            </div>
+                <ul
+                  className={`mt-6 grid flex-1 gap-3 md:mt-8 md:auto-rows-fr md:gap-4 ${GRID[cols]}`}
+                >
+                  {g.items.map((s, i) => (
+                    <SessionTile key={s.title} s={s} span={spanFor(i, n, cols)} />
+                  ))}
+                </ul>
 
-            <CardFooter id="schedule-logo-also" logo="negative" />
-          </article>
+                {allWeek ? (
+                  <div className="mt-6 border-t border-cream/30 pt-6 md:mt-8 md:pt-8">
+                    <p className="max-w-[60ch] font-display text-[clamp(1.0625rem,1.8vw,1.375rem)] font-semibold leading-snug">
+                      Open all 5 days: A curated marketplace of food, folklore,
+                      handmade crafts, and mindful gifts.
+                    </p>
+                  </div>
+                ) : null}
+
+                <CardFooter id={`schedule-logo-also-${gi}`} logo="negative" />
+              </article>
+            );
+          })}
 
           <div className="text-center">
             <p className="mx-auto max-w-[52ch] text-body">
